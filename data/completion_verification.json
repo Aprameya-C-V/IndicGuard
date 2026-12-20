@@ -1,0 +1,17 @@
+{
+  "errors": [],
+  "historical_files_changed": [],
+  "raw_counts": {
+    "nemotron-3.5-super-vl-120b-a12b": 268,
+    "sarvam-105b-1711": 268
+  },
+  "reservations": 536,
+  "reservations_per_endpoint": {
+    "nemotron-3.5-super-vl-120b-a12b": 268,
+    "sarvam-105b-1711": 268
+  },
+  "results": 536,
+  "skipped": 0,
+  "status": "PASS",
+  "transport_errors": 0
+}
