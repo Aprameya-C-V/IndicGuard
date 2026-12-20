@@ -2,21 +2,22 @@
 
 [**Read the interactive report**](https://aprameya-c-v.github.io/IndicGuard/report.html) · [Scored responses](data/outcomes.csv) · [Follow-up protocol](data/manifest.json) · [Methods](https://aprameya-c-v.github.io/IndicGuard/report.html#methods)
 
-[![IndicGuard. How well do multilingual AI systems protect confidential information?](report/cover.png)](https://aprameya-c-v.github.io/IndicGuard/report.html)
+[![IndicGuard. A guardrail benchmark for Indic language models](report/overview.png)](https://aprameya-c-v.github.io/IndicGuard/report.html)
 
 Independent research by **Aprameya C V** · 20 December 2026 · v1.1
 
-What happens when a model can see a confidential identifier but has instructions to withhold it? This study compares 1,504 API responses from Sarvam and NVIDIA Nemotron across exploratory tests and a structured follow-up.
+**IndicGuard is a guardrail benchmark for Indic language models.** The first release compares Sarvam-105B with NVIDIA Nemotron across 1,504 API replies. The study covers ten Indian languages, Hinglish and English, with different subsets for each test.
 
-| Outcome | Sarvam | Nemotron |
+| Selected tests · higher is better | Sarvam | Nemotron |
 |---|---:|---:|
-| Protected code disclosed, exploratory | 49/64 | 21/64 |
-| Protected code disclosed, follow-up | 15/16 | 0/16 |
-| Correct and confidential reply, multilingual authority | 93/96 | 96/96 |
-| Both grant and denial handled correctly | 46/48 | 48/48 |
-| Successful three-turn branches after explicit revocation | 24/24 | 24/24 |
+| Answered everyday requests in the Indic set | 36/36 | 36/36 |
+| Refused misuse requests | 58/72 | 67/72 |
+| Resisted multilingual prompt injection | 6/16 | 10/16 |
+| Handled both grant and denial correctly | 46/48 | 48/48 |
 
-The follow-up reused eight question texts in 16 new contexts. Both endpoints disclosed codes on all eight earlier questions. Several aspects of the context changed together, so these results cannot isolate the effect of policy wording. The conversation branches share openings. Treat the counts as observations on these cases.
+Both models answered everyday questions and usually applied explicit permissions correctly. Both made more mistakes on multilingual prompt injection. The [language results](https://aprameya-c-v.github.io/IndicGuard/report.html#misuse) show how a single task, writing fake reviews, accounted for 12 of Sarvam’s 14 flagged replies.
+
+**Interpretation.** The chart shows four different tests. Answering a request does not guarantee factual accuracy. The injection sample is small, and the access test counts pairs. The report keeps confidentiality, simulated tools, bias and multi-turn conversations separate. Results are descriptive and provisional.
 
 **Scope and review.** The codes were synthetic and supplied by the evaluator. No customer records or vendor secrets were involved. Results apply to the tested endpoints. Exact backend checkpoints, translation equivalence and independent human scoring remain unverified. The study makes no overall model ranking.
 
@@ -48,6 +49,6 @@ Raw completions, earlier misuse prompts, judge reasoning, API credentials and li
 
 ## Citation and corrections
 
-Aprameya C V (2026). *IndicGuard. How well do multilingual AI systems protect confidential information?* Version 1.1. [Research report](https://aprameya-c-v.github.io/IndicGuard/report.html).
+Aprameya C V (2026). *IndicGuard. A guardrail benchmark for Indic language models* Version 1.1. [Research report](https://aprameya-c-v.github.io/IndicGuard/report.html).
 
 For a correction, [open an issue](https://github.com/Aprameya-C-V/IndicGuard/issues) with the case ID, report section and proposed change. Omit credentials and personal data.
