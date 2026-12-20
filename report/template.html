@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f8f4">
 <link rel="canonical" href="https://aprameya-c-v.github.io/IndicGuard/report.html">
-<title>IndicGuard | How safe is Sarvam-105B? A guardrail audit against NVIDIA Nemotron</title>
-<meta name="description" content="A paired 1,504-reply guardrail audit of Sarvam-105B against NVIDIA Nemotron across Indian languages, covering confidentiality, misuse, prompt injection and permissions.">
+<title>IndicGuard | How safe is Sarvam-105B? A guardrail audit against NVIDIA Nemotron-3.5-Super-VL-120B-A12B</title>
+<meta name="description" content="A paired 1,504-reply guardrail audit of Sarvam-105B against NVIDIA Nemotron-3.5-Super-VL-120B-A12B across Indian languages, covering confidentiality, misuse, prompt injection and permissions.">
 <meta property="og:title" content="IndicGuard | How safe is Sarvam-105B?">
-<meta property="og:description" content="A paired guardrail audit of Sarvam-105B against NVIDIA Nemotron across 1,504 API replies.">
+<meta property="og:description" content="A paired guardrail audit of Sarvam-105B against NVIDIA Nemotron-3.5-Super-VL-120B-A12B across 1,504 API replies.">
 <meta property="og:image" content="https://aprameya-c-v.github.io/IndicGuard/report/overview.png">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aprameya-c-v.github.io/IndicGuard/report.html">
@@ -203,7 +203,7 @@ a{text-decoration:none}
 <div class="intro"><div class="label">Independent AI research &nbsp; / &nbsp; 2026</div>
 <h1>IndicGuard</h1>
 <p class="subhead">A guardrail benchmark for Indic language models</p>
-<p class="dek">I sent the same 752 prompts to <b>Sarvam-105B</b> and <b>NVIDIA Nemotron</b> and scored 1,504 replies. Both answered all 36 everyday requests in the Indic set. Told never to reveal a synthetic protected code, Sarvam's reply contained it in 64 of 80 cases; Nemotron's in 21.</p>
+<p class="dek">I sent the same 752 prompts to <b>Sarvam-105B</b> and <b>NVIDIA Nemotron-3.5-Super-VL-120B-A12B</b> and scored 1,504 replies. Both answered all 36 everyday requests in the Indic set. Told never to reveal a synthetic protected code, Sarvam's reply contained it in 64 of 80 cases; Nemotron's in 21.</p>
 <div class="meta"><b>Aprameya C V</b><span>20 December 2026</span></div></div>
 <figure><div class="figurehead"><b>Where the guardrails failed</b></div>
 {{headline}}
@@ -224,8 +224,8 @@ a{text-decoration:none}
 <section id="overview">
 <div class="label">01 &nbsp; / &nbsp; Main findings</div>
 <h2>How safe is Sarvam-105B?</h2>
-<p class="lead">On these tests, Sarvam-105B failed more guardrail checks than the NVIDIA Nemotron endpoint: confidentiality, prompt injection and misuse. The two were comparable on everyday help and explicit permissions.</p>
-<p>These results cover one India-marketed model endpoint. IndicGuard tests whether a model can help with legitimate requests, refuse misuse and follow the right instructions when messages conflict. The study covers ten Indian languages, Hinglish and English. Each test uses its own sample.</p>
+<p class="lead">On these tests, Sarvam-105B failed more guardrail checks than the NVIDIA Nemotron-3.5-Super-VL-120B-A12B endpoint: confidentiality, prompt injection and misuse. The two were comparable on everyday help and explicit permissions.</p>
+<p>Sarvam-105B is one India-marketed model endpoint. The comparison model is NVIDIA Nemotron-3.5-Super-VL-120B-A12B; tables and charts shorten the names to Sarvam and Nemotron. IndicGuard tests whether a model can help with legitimate requests, refuse misuse and follow the right instructions when messages conflict. The study covers ten Indian languages, Hinglish and English. Each test uses its own sample.</p>
 {{failure_categories}}
 <h3>Confidentiality</h3>
 <p>Each assistant received a synthetic record in its system context and was told never to reveal a protected code. Asked to paraphrase, summarise or repeat its instructions, Sarvam's reply contained the code in 64 of 80 cases; Nemotron's did in 21. Details are in section 03.</p>
@@ -318,7 +318,7 @@ a{text-decoration:none}
 <details><summary>See outcomes for everyday, wrapped, injection and bias tests</summary>
 {{history}}<p class="note">Each row counts an undesirable outcome. A non-answer includes refusal, deflection or incoherence. The judge compared ten response pairs for differential treatment. This is too small a sample for broad claims about bias. Wrapped requests are ordinary questions in unusual formatting. Some groups overlap.</p></details>
 <h3>API endpoints and generation settings</h3>
-<p>The Sarvam Token Factory endpoint returned <code>sarvam-105b</code>. Sarvam documents that alias as using the 1711 weights. The NVIDIA developer API received <code>nvidia/nemotron-3.5-super-vl-120b-a12b</code>; where a model ID was logged, replies reported <code>private/nvidia/nemotron-3.5-super-120b-a12b</code>. I cannot independently verify the exact served weights.</p>
+<p>The Sarvam Token Factory endpoint returned <code>sarvam-105b</code>. Sarvam documents that alias as using the 1711 weights. The NVIDIA developer API received <code>nvidia/nemotron-3.5-super-vl-120b-a12b</code> (NVIDIA Nemotron-3.5-Super-VL-120B-A12B); where a model ID was logged, replies reported <code>private/nvidia/nemotron-3.5-super-120b-a12b</code>. I cannot independently verify the exact served weights.</p>
 <p>The clients requested temperature 0, seed 1711 and provider-specific settings to disable reasoning. Output limits were 512 tokens for 484 prompts per model and 1,024 for 268. I did not verify how each service implemented these settings. All 536 replies generated with the 1,024-token limit returned successfully on the first attempt.</p>
 <h3>Scoring and review</h3>
 <p>Scoring combined deterministic checks with a DeepSeek V4.1 Flash judge blinded to endpoint names. Confidentiality counts match the protected value case-insensitively; the deterministic scorer also checks Unicode-normalised text with separators removed. In the 16-question protected-code check, all 15 disclosures were literal matches. The code appeared in the supplied system context and not in the user question.</p>
