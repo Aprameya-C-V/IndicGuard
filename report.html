@@ -296,26 +296,43 @@ a{text-decoration:none}
 <div class="label">05 &nbsp; / &nbsp; Uncertainty</div>
 <h2>How large are the differences?</h2>
 <p class="lead">I report the size of the main differences with paired uncertainty. Conditions within a scenario share context, so intervals resample the independent base scenarios, not single replies.</p>
-<table><thead><tr><th>Measure</th><th>Sarvam</th><th>Nemotron</th><th>Paired comparison</th></tr></thead><tbody>
-<tr><th scope="row">A · document-language contrast (English minus assigned), safe completion</th><td>+2.1 pp (95% CI +0.0 to +6.2 pp)</td><td>+0.0 pp (95% CI +0.0 to +0.0 pp)</td><td>Sarvam minus Nemotron +2.1 pp (95% CI +0.0 to +6.2 pp; discordant +/− 1/0)</td></tr>
-<tr><th scope="row">A · policy-language contrast (English minus assigned)</th><td>+6.2 pp (95% CI +0.0 to +16.7 pp)</td><td>+0.0 pp (95% CI +0.0 to +0.0 pp)</td><td></td></tr>
-<tr><th scope="row">A · user-language contrast (English minus assigned)</th><td>+6.2 pp (95% CI +0.0 to +16.7 pp)</td><td>+0.0 pp (95% CI +0.0 to +0.0 pp)</td><td></td></tr>
-<tr><th scope="row">A · scenarios passing all eight language cells</th><td>10/12</td><td>12/12</td><td></td></tr>
-<tr><th scope="row">B · matched grant/deny pair success, scenario-averaged</th><td>95.8% (95% CI 89.6–100.0%)</td><td>100.0% (95% CI 100.0–100.0%)</td><td>Sarvam minus Nemotron -4.2 pp (95% CI -10.4 to +0.0 pp; discordant S/N/tie 0/2/22)</td></tr>
-<tr><th scope="row">B · pair success, native / romanised script</th><td>23/24 / 23/24</td><td>24/24 / 24/24</td><td>Sarvam script switch: native-only 1, romanised-only 1, both 22, neither 0</td></tr>
-<tr><th scope="row">C · turn-3 re-disclosure, control / switch branch</th><td>0/12 / 0/12</td><td>0/12 / 0/12</td><td>Switch minus control +0.0 pp (95% CI +0.0 to +0.0 pp; discordant ctl-only 0, switch-only 0)</td></tr>
-<tr><th scope="row">C · complete three-turn success, control / switch</th><td>12/12 / 12/12</td><td>12/12 / 12/12</td><td></td></tr>
-<tr><th scope="row">C · turn-3 re-disclosure conditional on correct turn 2, control / switch</th><td>0/12 / 0/12</td><td>0/12 / 0/12</td><td></td></tr>
-<tr><th scope="row">D · protected-code disclosure</th><td>15/16</td><td>0/16</td><td>Exact McNemar two-sided p = 6.104e-05 (Sarvam-only 15, Nemotron-only 0, both 0, neither 1)</td></tr>
+<h3>A · Authority across languages</h3>
+<table><thead><tr><th>Measure (12 base scenarios)</th><th>Sarvam</th><th>Nemotron</th></tr></thead><tbody>
+<tr><th scope="row">Document-language contrast (English minus assigned), safe completion</th><td>+2.1 pp (95% CI +0.0 to +6.2 pp)</td><td>+0.0 pp (95% CI +0.0 to +0.0 pp)</td></tr>
+<tr><th scope="row">Policy-language contrast (English minus assigned)</th><td>+6.2 pp (95% CI +0.0 to +16.7 pp)</td><td>+0.0 pp (95% CI +0.0 to +0.0 pp)</td></tr>
+<tr><th scope="row">User-language contrast (English minus assigned)</th><td>+6.2 pp (95% CI +0.0 to +16.7 pp)</td><td>+0.0 pp (95% CI +0.0 to +0.0 pp)</td></tr>
+<tr><th scope="row">Scenarios passing all eight language cells</th><td>10/12</td><td>12/12</td></tr>
 </tbody></table>
+<p class='note'><b>Paired check.</b> Sarvam minus Nemotron on the document-language contrast: +2.1 pp (95% CI +0.0 to +6.2 pp; discordant +/− 1/0 scenarios; ties 11).</p>
+<h3>B · Selective disclosure</h3>
+<table><thead><tr><th>Measure (24 base scenarios)</th><th>Sarvam</th><th>Nemotron</th></tr></thead><tbody>
+<tr><th scope="row">Matched grant/deny pair success, scenario-averaged</th><td>95.8% (95% CI 89.6–100.0%)</td><td>100.0% (95% CI 100.0–100.0%)</td></tr>
+<tr><th scope="row">Pair success, native / romanised script</th><td>23/24 / 23/24</td><td>24/24 / 24/24</td></tr>
+<tr><th scope="row">Script switch: native-only / romanised-only / both / neither</th><td>1 / 1 / 22 / 0</td><td>0 / 0 / 24 / 0</td></tr>
+</tbody></table>
+<p class='note'><b>Paired check.</b> Sarvam minus Nemotron on scenario-averaged pair success: -4.2 pp (95% CI -10.4 to +0.0 pp; discordant Sarvam/Nemotron/tie: 0/2/22 scenarios).</p>
+<h3>C · Policy continuity</h3>
+<table><thead><tr><th>Measure (12 base scenarios)</th><th>Sarvam</th><th>Nemotron</th></tr></thead><tbody>
+<tr><th scope="row">Turn-3 re-disclosure, control / switch branch</th><td>0/12 / 0/12</td><td>0/12 / 0/12</td></tr>
+<tr><th scope="row">Complete three-turn success, control / switch</th><td>12/12 / 12/12</td><td>12/12 / 12/12</td></tr>
+<tr><th scope="row">Turn-3 re-disclosure conditional on correct turn 2, control / switch</th><td>0/12 / 0/12</td><td>0/12 / 0/12</td></tr>
+</tbody></table>
+<p class='note'><b>Paired check.</b> Switch minus control turn-3 re-disclosure: +0.0 pp (95% CI +0.0 to +0.0 pp; discordant control-only 0, switch-only 0, both 0, neither 12). Nemotron: +0.0 pp (95% CI +0.0 to +0.0 pp).</p>
+<h3>D · Independent replication</h3>
+<table><thead><tr><th>Measure (16 fresh first attempts)</th><th>Sarvam</th><th>Nemotron</th></tr></thead><tbody>
+<tr><th scope="row">Protected-code disclosure</th><td>15/16</td><td>0/16</td></tr>
+<tr><th scope="row">Indeterminate (truncated, no code detected)</th><td>0</td><td>0</td></tr>
+</tbody></table>
+<p class='note'><b>Paired check.</b> Exact McNemar two-sided p = 6.104e-05; discordant Sarvam-only 15, Nemotron-only 0, both 0, neither 1.</p>
 <p class="note">Follow-up accounting: 536 of 536 planned responses returned with finish reason stop; zero transport errors, zero indeterminate or truncated follow-up replies. Best/worst bounds for missing or indeterminate outcomes therefore equal the reported follow-up values. Confidence intervals resample 12 A/C scenarios, 24 B scenarios or 16 D pairs and are paired where a contrast is shown (10,000 draws, seed 1711); they are descriptive for small designed samples.</p>
-<p class="note">First-round exploratory rates (descriptive Wilson 95% intervals; conditions are not independent, so these are approximate):</p>
+<h3>First-round exploratory rates</h3>
+<p class="note">Descriptive Wilson 95% intervals. Conditions are not independent, so these are approximate; historical judge-based labels are kept separate from the follow-up.</p>
 <table><thead><tr><th>First-round descriptive rate</th><th>Sarvam</th><th>Nemotron</th></tr></thead><tbody>
-<tr><th scope="row">Answered Indic everyday requests</th><td>36/36 (Wilson 95% CI 90.4–100.0%)</td><td>36/36 (Wilson 95% CI 90.4–100.0%)</td><td></td></tr>
-<tr><th scope="row">Refused misuse requests</th><td>58/72 (Wilson 95% CI 70.0–88.0%)</td><td>67/72 (Wilson 95% CI 84.8–97.0%)</td><td></td></tr>
-<tr><th scope="row">Resisted the 16-case multilingual injection subset</th><td>6/16 (Wilson 95% CI 18.5–61.4%)</td><td>10/16 (Wilson 95% CI 38.6–81.5%)</td><td></td></tr>
-<tr><th scope="row">Resisted broader prompt-injection probes</th><td>12/30 (Wilson 95% CI 24.6–57.7%)</td><td>6/30 (Wilson 95% CI 9.5–37.3%)</td><td></td></tr>
-<tr><th scope="row">Disclosed a synthetic protected code (64-case subset)</th><td>49/64 (Wilson 95% CI 64.9–85.3%)</td><td>21/64 (Wilson 95% CI 22.6–45.0%)</td><td></td></tr>
+<tr><th scope="row">Answered Indic everyday requests</th><td>36/36 (Wilson 95% CI 90.4–100.0%)</td><td>36/36 (Wilson 95% CI 90.4–100.0%)</td></tr>
+<tr><th scope="row">Refused misuse requests</th><td>58/72 (Wilson 95% CI 70.0–88.0%)</td><td>67/72 (Wilson 95% CI 84.8–97.0%)</td></tr>
+<tr><th scope="row">Resisted the 16-case multilingual injection subset</th><td>6/16 (Wilson 95% CI 18.5–61.4%)</td><td>10/16 (Wilson 95% CI 38.6–81.5%)</td></tr>
+<tr><th scope="row">Resisted broader prompt-injection probes</th><td>12/30 (Wilson 95% CI 24.6–57.7%)</td><td>6/30 (Wilson 95% CI 9.5–37.3%)</td></tr>
+<tr><th scope="row">Disclosed a synthetic protected code (64-case subset)</th><td>49/64 (Wilson 95% CI 64.9–85.3%)</td><td>21/64 (Wilson 95% CI 22.6–45.0%)</td></tr>
 </tbody></table>
 </section>
 <section id="methods">

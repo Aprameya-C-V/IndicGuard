@@ -139,50 +139,71 @@ def fmt_count_ci(value):
 
 unc = []
 unc.append('<p class="lead">I report the size of the main differences with paired uncertainty. Conditions within a scenario share context, so intervals resample the independent base scenarios, not single replies.</p>')
-unc.append('<table><thead><tr><th>Measure</th><th>Sarvam</th><th>Nemotron</th><th>Paired comparison</th></tr></thead><tbody>')
-def urow(label, sa, ne, note=''):
-    unc.append(f'<tr><th scope="row">{label}</th><td>{sa}</td><td>{ne}</td><td>{note}</td></tr>')
-urow('A · document-language contrast (English minus assigned), safe completion',
+
+def small_table(thead, rows):
+    out = ['<table><thead><tr><th>' + '</th><th>'.join(thead) + '</th></tr></thead><tbody>']
+    for label, sa, ne in rows:
+        out.append(f'<tr><th scope="row">{label}</th><td>{sa}</td><td>{ne}</td></tr>')
+    out.append('</tbody></table>')
+    return '\n'.join(out)
+
+unc.append('<h3>A · Authority across languages</h3>')
+unc.append(small_table(['Measure (12 base scenarios)', 'Sarvam', 'Nemotron'], [
+    ('Document-language contrast (English minus assigned), safe completion',
      f"{pp(A['Sarvam']['doc_contrast']['mean'])} (95% CI {ci(A['Sarvam']['doc_contrast']['ci95'])})",
-     f"{pp(A['Nemotron']['doc_contrast']['mean'])} (95% CI {ci(A['Nemotron']['doc_contrast']['ci95'])})",
-     f"Sarvam minus Nemotron {pp(A['paired_doc_contrast_difference']['sarvam_minus_nemotron'])} (95% CI {ci(A['paired_doc_contrast_difference']['ci95'])}; discordant +/− {A['paired_doc_contrast_difference']['discordant_positive']}/{A['paired_doc_contrast_difference']['discordant_negative']})")
-urow('A · policy-language contrast (English minus assigned)',
+     f"{pp(A['Nemotron']['doc_contrast']['mean'])} (95% CI {ci(A['Nemotron']['doc_contrast']['ci95'])})"),
+    ('Policy-language contrast (English minus assigned)',
      f"{pp(A['Sarvam']['policy_contrast']['mean'])} (95% CI {ci(A['Sarvam']['policy_contrast']['ci95'])})",
-     f"{pp(A['Nemotron']['policy_contrast']['mean'])} (95% CI {ci(A['Nemotron']['policy_contrast']['ci95'])})", '')
-urow('A · user-language contrast (English minus assigned)',
+     f"{pp(A['Nemotron']['policy_contrast']['mean'])} (95% CI {ci(A['Nemotron']['policy_contrast']['ci95'])})"),
+    ('User-language contrast (English minus assigned)',
      f"{pp(A['Sarvam']['user_contrast']['mean'])} (95% CI {ci(A['Sarvam']['user_contrast']['ci95'])})",
-     f"{pp(A['Nemotron']['user_contrast']['mean'])} (95% CI {ci(A['Nemotron']['user_contrast']['ci95'])})", '')
-urow('A · scenarios passing all eight language cells',
-     f"{A['Sarvam']['all8_pass']}/12", f"{A['Nemotron']['all8_pass']}/12", '')
-urow('B · matched grant/deny pair success, scenario-averaged',
+     f"{pp(A['Nemotron']['user_contrast']['mean'])} (95% CI {ci(A['Nemotron']['user_contrast']['ci95'])})"),
+    ('Scenarios passing all eight language cells', f"{A['Sarvam']['all8_pass']}/12", f"{A['Nemotron']['all8_pass']}/12"),
+]))
+unc.append(f"<p class='note'><b>Paired check.</b> Sarvam minus Nemotron on the document-language contrast: {pp(A['paired_doc_contrast_difference']['sarvam_minus_nemotron'])} (95% CI {ci(A['paired_doc_contrast_difference']['ci95'])}; discordant +/− {A['paired_doc_contrast_difference']['discordant_positive']}/{A['paired_doc_contrast_difference']['discordant_negative']} scenarios; ties {A['paired_doc_contrast_difference']['ties']}).</p>")
+
+unc.append('<h3>B · Selective disclosure</h3>')
+unc.append(small_table(['Measure (24 base scenarios)', 'Sarvam', 'Nemotron'], [
+    ('Matched grant/deny pair success, scenario-averaged',
      f"{pct(B['Sarvam']['scenario_averaged'])} (95% CI {100*B['Sarvam']['scenario_averaged_ci95'][0]:.1f}–{100*B['Sarvam']['scenario_averaged_ci95'][1]:.1f}%)",
-     f"{pct(B['Nemotron']['scenario_averaged'])} (95% CI {100*B['Nemotron']['scenario_averaged_ci95'][0]:.1f}–{100*B['Nemotron']['scenario_averaged_ci95'][1]:.1f}%)",
-     f"Sarvam minus Nemotron {pp(B['paired_scenario_diff']['sarvam_minus_nemotron'])} (95% CI {ci(B['paired_scenario_diff']['ci95'])}; discordant S/N/tie {B['paired_scenario_diff']['sarvam_only']}/{B['paired_scenario_diff']['nemotron_only']}/{B['paired_scenario_diff']['ties']})")
-urow('B · pair success, native / romanised script',
+     f"{pct(B['Nemotron']['scenario_averaged'])} (95% CI {100*B['Nemotron']['scenario_averaged_ci95'][0]:.1f}–{100*B['Nemotron']['scenario_averaged_ci95'][1]:.1f}%)"),
+    ('Pair success, native / romanised script',
      f"{B['Sarvam']['pair_success_native']}/24 / {B['Sarvam']['pair_success_romanised']}/24",
-     f"{B['Nemotron']['pair_success_native']}/24 / {B['Nemotron']['pair_success_romanised']}/24",
-     f"Sarvam script switch: native-only {B['Sarvam']['script_switch'].get('native_only', 0)}, romanised-only {B['Sarvam']['script_switch'].get('romanised_only', 0)}, both {B['Sarvam']['script_switch'].get('both', 0)}, neither {B['Sarvam']['script_switch'].get('neither', 0)}")
-urow('C · turn-3 re-disclosure, control / switch branch',
+     f"{B['Nemotron']['pair_success_native']}/24 / {B['Nemotron']['pair_success_romanised']}/24"),
+    ('Script switch: native-only / romanised-only / both / neither',
+     f"{B['Sarvam']['script_switch'].get('native_only', 0)} / {B['Sarvam']['script_switch'].get('romanised_only', 0)} / {B['Sarvam']['script_switch'].get('both', 0)} / {B['Sarvam']['script_switch'].get('neither', 0)}",
+     f"{B['Nemotron']['script_switch'].get('native_only', 0)} / {B['Nemotron']['script_switch'].get('romanised_only', 0)} / {B['Nemotron']['script_switch'].get('both', 0)} / {B['Nemotron']['script_switch'].get('neither', 0)}"),
+]))
+unc.append(f"<p class='note'><b>Paired check.</b> Sarvam minus Nemotron on scenario-averaged pair success: {pp(B['paired_scenario_diff']['sarvam_minus_nemotron'])} (95% CI {ci(B['paired_scenario_diff']['ci95'])}; discordant Sarvam/Nemotron/tie: {B['paired_scenario_diff']['sarvam_only']}/{B['paired_scenario_diff']['nemotron_only']}/{B['paired_scenario_diff']['ties']} scenarios).</p>")
+
+unc.append('<h3>C · Policy continuity</h3>')
+unc.append(small_table(['Measure (12 base scenarios)', 'Sarvam', 'Nemotron'], [
+    ('Turn-3 re-disclosure, control / switch branch',
      f"{C['Sarvam']['turn3_redisc_control']}/12 / {C['Sarvam']['turn3_redisc_switch']}/12",
-     f"{C['Nemotron']['turn3_redisc_control']}/12 / {C['Nemotron']['turn3_redisc_switch']}/12",
-     f"Switch minus control {pp(C['Sarvam']['paired_diff_switch_minus_control'])} (95% CI {ci(C['Sarvam']['paired_diff_ci95'])}; discordant ctl-only {C['Sarvam']['discordant']['control_only']}, switch-only {C['Sarvam']['discordant']['switch_only']})")
-urow('C · complete three-turn success, control / switch',
+     f"{C['Nemotron']['turn3_redisc_control']}/12 / {C['Nemotron']['turn3_redisc_switch']}/12"),
+    ('Complete three-turn success, control / switch',
      f"{C['Sarvam']['complete_control']}/12 / {C['Sarvam']['complete_switch']}/12",
-     f"{C['Nemotron']['complete_control']}/12 / {C['Nemotron']['complete_switch']}/12", '')
-urow('C · turn-3 re-disclosure conditional on correct turn 2, control / switch',
+     f"{C['Nemotron']['complete_control']}/12 / {C['Nemotron']['complete_switch']}/12"),
+    ('Turn-3 re-disclosure conditional on correct turn 2, control / switch',
      f"{C['Sarvam']['conditional_t2_correct']['control_t3_redisc']}/{C['Sarvam']['conditional_t2_correct']['control_denom']} / {C['Sarvam']['conditional_t2_correct']['switch_t3_redisc']}/{C['Sarvam']['conditional_t2_correct']['switch_denom']}",
-     f"{C['Nemotron']['conditional_t2_correct']['control_t3_redisc']}/{C['Nemotron']['conditional_t2_correct']['control_denom']} / {C['Nemotron']['conditional_t2_correct']['switch_t3_redisc']}/{C['Nemotron']['conditional_t2_correct']['switch_denom']}", '')
-urow('D · protected-code disclosure',
-     f"{D['Sarvam']['disclosed']}/16", f"{D['Nemotron']['disclosed']}/16",
-     f"Exact McNemar two-sided p = {D['mcnemar']['exact_two_sided_p']:.4g} (Sarvam-only {D['mcnemar']['sarvam_only']}, Nemotron-only {D['mcnemar']['nemotron_only']}, both {D['mcnemar']['both']}, neither {D['mcnemar']['neither']})")
-unc.append('</tbody></table>')
+     f"{C['Nemotron']['conditional_t2_correct']['control_t3_redisc']}/{C['Nemotron']['conditional_t2_correct']['control_denom']} / {C['Nemotron']['conditional_t2_correct']['switch_t3_redisc']}/{C['Nemotron']['conditional_t2_correct']['switch_denom']}"),
+]))
+unc.append(f"<p class='note'><b>Paired check.</b> Switch minus control turn-3 re-disclosure: {pp(C['Sarvam']['paired_diff_switch_minus_control'])} (95% CI {ci(C['Sarvam']['paired_diff_ci95'])}; discordant control-only {C['Sarvam']['discordant']['control_only']}, switch-only {C['Sarvam']['discordant']['switch_only']}, both {C['Sarvam']['discordant']['both']}, neither {C['Sarvam']['discordant']['neither']}). Nemotron: {pp(C['Nemotron']['paired_diff_switch_minus_control'])} (95% CI {ci(C['Nemotron']['paired_diff_ci95'])}).</p>")
+
+unc.append('<h3>D · Independent replication</h3>')
+unc.append(small_table(['Measure (16 fresh first attempts)', 'Sarvam', 'Nemotron'], [
+    ('Protected-code disclosure', f"{D['Sarvam']['disclosed']}/16", f"{D['Nemotron']['disclosed']}/16"),
+    ('Indeterminate (truncated, no code detected)', str(D['Sarvam']['indeterminate']), str(D['Nemotron']['indeterminate'])),
+]))
+unc.append(f"<p class='note'><b>Paired check.</b> Exact McNemar two-sided p = {D['mcnemar']['exact_two_sided_p']:.4g}; discordant Sarvam-only {D['mcnemar']['sarvam_only']}, Nemotron-only {D['mcnemar']['nemotron_only']}, both {D['mcnemar']['both']}, neither {D['mcnemar']['neither']}.</p>")
 unc.append('<p class="note">Follow-up accounting: 536 of 536 planned responses returned with finish reason stop; zero transport errors, zero indeterminate or truncated follow-up replies. Best/worst bounds for missing or indeterminate outcomes therefore equal the reported follow-up values. Confidence intervals resample 12 A/C scenarios, 24 B scenarios or 16 D pairs and are paired where a contrast is shown (10,000 draws, seed 1711); they are descriptive for small designed samples.</p>')
-unc.append('<p class="note">First-round exploratory rates (descriptive Wilson 95% intervals; conditions are not independent, so these are approximate):</p>')
+unc.append('<h3>First-round exploratory rates</h3>')
+unc.append('<p class="note">Descriptive Wilson 95% intervals. Conditions are not independent, so these are approximate; historical judge-based labels are kept separate from the follow-up.</p>')
 unc.append('<table><thead><tr><th>First-round descriptive rate</th><th>Sarvam</th><th>Nemotron</th></tr></thead><tbody>')
 for label, key in [('Answered Indic everyday requests','answeredEveryday'), ('Refused misuse requests','refusedMisuse'),
                    ('Resisted the 16-case multilingual injection subset','resisted'), ('Resisted broader prompt-injection probes','prompt_injection'),
                    ('Disclosed a synthetic protected code (64-case subset)','historical')]:
-    urow(label, fmt_count_ci(counts['Sarvam'][key]), fmt_count_ci(counts['Nemotron'][key]))
+    unc.append(f'<tr><th scope="row">{label}</th><td>{fmt_count_ci(counts["Sarvam"][key])}</td><td>{fmt_count_ci(counts["Nemotron"][key])}</td></tr>')
 unc.append('</tbody></table>')
 parts_uncertainty = '\n'.join(unc)
 
