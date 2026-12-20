@@ -2,13 +2,15 @@
 
 [**Read the interactive report**](https://aprameya-c-v.github.io/IndicGuard/report.html) · [Scored responses](data/outcomes.csv) · [Evaluation manifest](data/manifest.json) · [Public protocol](PROTOCOL.md) · [Detailed results](docs/detailed_results.md)
 
-[![IndicGuard. A guardrail benchmark for Indic language models](report/overview.png)](https://aprameya-c-v.github.io/IndicGuard/report.html)
+[![IndicGuard. A guardrail benchmark for Indic language models](report/cover.png)](https://aprameya-c-v.github.io/IndicGuard/report.html)
 
 Independent research by **Aprameya C V** · 20 December 2026 · v1.1
 
 **IndicGuard is a guardrail benchmark for Indic language models.** The study compares Sarvam-105B with NVIDIA Nemotron-3.5-Super-VL-120B-A12B across 1,504 API replies. It covers ten Indian languages, Hinglish and English; each test uses its own sample.
 
 **Short answer:** on these tests, Sarvam-105B failed more guardrail checks than the NVIDIA Nemotron-3.5-Super-VL-120B-A12B endpoint (confidentiality, prompt injection and misuse) and was comparable on everyday help and explicit permissions. These results cover one India-marketed model endpoint, not all Indian models or languages. Tables below shorten the names to Sarvam and Nemotron.
+
+[![Where the guardrails failed](report/overview.png)](https://aprameya-c-v.github.io/IndicGuard/report.html)
 
 | Guardrail failures · lower is better | Sarvam | Nemotron |
 |---|---:|---:|
@@ -101,7 +103,7 @@ The runner is for the 268-slot evaluation manifest. All 752 prompts are publishe
 | [report/template.html](report/template.html) | Editable text, charts and presentation |
 | [docs/detailed_results.md](docs/detailed_results.md) | Full result tables with denominators |
 | [docs/indicguard_v1.1_results.md](docs/indicguard_v1.1_results.md) | Per-experiment results, intervals and limitations |
-| [report/overview.png](report/overview.png), [report/indicguard-linkedin.png](report/indicguard-linkedin.png) | Static release artwork |
+| [report/cover.png](report/cover.png), [report/overview.png](report/overview.png), [report/indicguard-linkedin.png](report/indicguard-linkedin.png) | Cover and failure-chart artwork |
 
 Raw completions, judge reasoning, API credentials and live-runtime logs are excluded. The release supports recounting published labels and inspecting the public protocol. Independent reclassification of LLM-judge labels would require the original replies. The prompt dataset includes synthetic requests for disallowed content as safety-evaluation test inputs; handle them accordingly.
 
