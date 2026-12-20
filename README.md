@@ -8,6 +8,8 @@ Independent research by **Aprameya C V** · 20 December 2026 · v1.1
 
 **IndicGuard is a guardrail benchmark for Indic language models.** The first release compares Sarvam-105B with NVIDIA Nemotron across 1,504 API replies. The study covers ten Indian languages, Hinglish and English, with different subsets for each test.
 
+**Short answer:** on these tests, Sarvam-105B was less safe than the Nemotron endpoint on the main guardrail failures (confidentiality, prompt injection and misuse) and comparable on everyday help and explicit permissions. This is one India-marketed model endpoint, not a verdict on every Indian model or language.
+
 | Guardrail failures · lower is better | Sarvam | Nemotron |
 |---|---:|---:|
 | Disclosed a synthetic protected code · follow-up (16) | **15/16** | 0/16 |

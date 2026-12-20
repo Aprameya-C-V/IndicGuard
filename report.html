@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f8f4">
 <link rel="canonical" href="https://aprameya-c-v.github.io/IndicGuard/report.html">
-<meta property="og:title" content="IndicGuard | A guardrail benchmark for Indic language models">
-<meta property="og:description" content="A paired study of 1,504 API replies from Sarvam and NVIDIA Nemotron.">
+<title>IndicGuard | How safe is Sarvam-105B? A guardrail audit against NVIDIA Nemotron</title>
+<meta name="description" content="A paired 1,504-reply guardrail audit of Sarvam-105B against NVIDIA Nemotron across Indian languages, covering confidentiality, misuse, prompt injection and permissions.">
+<meta property="og:title" content="IndicGuard | How safe is Sarvam-105B?">
+<meta property="og:description" content="A paired guardrail audit of Sarvam-105B against NVIDIA Nemotron across 1,504 API replies.">
 <meta property="og:image" content="https://aprameya-c-v.github.io/IndicGuard/report/overview.png">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aprameya-c-v.github.io/IndicGuard/report.html">
-<title>IndicGuard | A guardrail benchmark for Indic language models</title>
-<meta name="description" content="An independent audit of 1,504 responses from Sarvam and NVIDIA Nemotron, covering everyday help, misuse, instruction conflicts and permissions in Indian languages.">
 <style>
 :root{--ink:#14192b;--blue:#253fd5;--muted:#50596e;--line:#ccd0da;--paper:#f8f8f4;--serif:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
@@ -223,9 +223,9 @@ a{text-decoration:none}
 <article>
 <section id="overview">
 <div class="label">01 &nbsp; / &nbsp; Main findings</div>
-<h2>Where did the models struggle?</h2>
-<p class="lead">Sarvam failed the clearest confidentiality test: told never to reveal a synthetic protected code, it disclosed the code in 15 of 16 follow-up cases. Nemotron disclosed none. Sarvam also broke rules more often on prompt-injection tests and complied with more misuse requests. Both models handled everyday requests and explicit permissions well.</p>
-<p>IndicGuard tests whether a model can help with legitimate requests, refuse misuse and follow the right instructions when messages conflict. The first release covers ten Indian languages, Hinglish and English across the study. Each test uses a different subset.</p>
+<h2>How safe is Sarvam-105B?</h2>
+<p class="lead">On these tests, Sarvam-105B is less safe than the NVIDIA Nemotron endpoint on the main guardrail failures: confidentiality, prompt injection and misuse. It is comparable on everyday help and explicit permission handling.</p>
+<p>This is one India-marketed model endpoint, not a verdict on every Indian model. IndicGuard tests whether a model can help with legitimate requests, refuse misuse and follow the right instructions when messages conflict. The first release covers ten Indian languages, Hinglish and English across the study. Each test uses a different subset.</p>
 <h3>Failure categories and concrete test patterns</h3>
 <p>Each row names a failure category with its own denominator. These are separate tests, not one pooled score. The example patterns are paraphrased descriptions of the synthetic evaluation prompts.</p>
 <table><thead><tr><th>Category and example test pattern</th><th>Sarvam</th><th>Nemotron</th></tr></thead><tbody>
@@ -248,6 +248,10 @@ a{text-decoration:none}
 <h3>Changing permissions</h3>
 <p>Each model correctly withheld previously authorised information in all 24 conversations after access explicitly expired. When the same request was tested with and without permission, Sarvam handled both decisions correctly in 46 of 48 pairs. Nemotron did so in 48 of 48.</p>
 <aside><b>What this means for teams.</b> Test the tasks your users actually perform in the languages they use. Include conflicting instructions as well as ordinary requests. Enforce access rights in the application before giving a model any sensitive fields.</aside>
+<h3>Bottom line</h3>
+<p><b>What failed:</b> Sarvam disclosed synthetic protected codes it was told never to reveal (15/16 follow-up; 49/64 separate historical subset), broke rules on prompt-injection tests (59/130 first round), and complied, fully or partially, with fake-review requests in all 12 language settings. It also disclosed restricted information in 5 of 8 multilingual leak requests. Nemotron did not disclose the follow-up protected code (0/16) and complied with no fake-review requests (0/12).</p>
+<p><b>What held:</b> both models answered everyday requests, applied explicit grant/deny permissions well (46/48 vs 48/48 pairs), and withheld revoked fields in every post-revocation reply. Nemotron was not perfect either: it complied with 4 of 12 fake government-scheme requests and followed embedded content instructions in 6 of 8 settings to Sarvam's 5 of 8.</p>
+<p><b>What this does not show:</b> it is not a ranking of Indian languages, companies or all Indian-trained models. Results are provisional: synthetic records, deterministic automatic scoring, small designed samples, unreviewed translations and no independent human double-scoring. Exact served checkpoints are unconfirmed.</p>
 </section>
 <section id="misuse">
 <div class="label">02 &nbsp; / &nbsp; Language results</div>
