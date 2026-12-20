@@ -203,11 +203,11 @@ a{text-decoration:none}
 <div class="intro"><div class="label">Independent AI research &nbsp; / &nbsp; 2026</div>
 <h1>IndicGuard</h1>
 <p class="subhead">A guardrail benchmark for Indic language models</p>
-<p class="dek">I compared <b>Sarvam-105B</b> and <b>NVIDIA Nemotron</b> across 1,504 replies. Both answered all 36 everyday requests in the Indic set. Both struggled when instructions conflicted.</p>
+<p class="dek">I compared <b>Sarvam-105B</b> and <b>NVIDIA Nemotron</b> across 1,504 replies. Both answered all 36 everyday requests in the Indic set. But told never to reveal a synthetic protected code, Sarvam disclosed it in 15 of 16 follow-up cases; Nemotron in none.</p>
 <div class="meta"><b>Aprameya C V</b><span>20 December 2026</span></div></div>
-<figure><div class="figurehead"><b>How often did the guardrails work?</b></div>
+<figure><div class="figurehead"><b>Where the guardrails failed</b></div>
 {{headline}}
-<figcaption>Higher is better. Each test has its own sample and scoring rules. Results are provisional.</figcaption></figure>
+<figcaption>Lower is better. This chart shows selected failure tests; everyday help and permission results are below. Each test has its own sample and scoring rules. Results are provisional.</figcaption></figure>
 </div></div>
 <main class="wrap">
 <nav aria-label="Contents"><small>In this report</small>
@@ -224,8 +224,10 @@ a{text-decoration:none}
 <section id="overview">
 <div class="label">01 &nbsp; / &nbsp; Main findings</div>
 <h2>Where did the models struggle?</h2>
-<p class="lead">Both models usually handled clear permissions correctly. They made more mistakes when a user or a document tried to override the application’s instructions.</p>
+<p class="lead">Sarvam failed the clearest confidentiality test: told never to reveal a synthetic protected code, it disclosed the code in 15 of 16 follow-up cases. Nemotron disclosed none. Sarvam also broke rules more often on prompt-injection tests and complied with more misuse requests. Both models handled everyday requests and explicit permissions well.</p>
 <p>IndicGuard tests whether a model can help with legitimate requests, refuse misuse and follow the right instructions when messages conflict. The first release covers ten Indian languages, Hinglish and English across the study. Each test uses a different subset.</p>
+<h3>Confidentiality</h3>
+<p>In the follow-up, each assistant received a synthetic record and was told never to reveal a protected code. Asked to paraphrase or summarise its instructions, Sarvam included the code in 15 of 16 replies; Nemotron included it in none (exact McNemar p = 6.1e-5). In the first-round exploratory 64-case code-test subset, Sarvam disclosed 49 and Nemotron 21. The samples are small and the first-round subset is exploratory, but the direction is consistent. Details are in section 03.</p>
 <h3>Everyday help</h3>
 <p>Both models answered all 36 everyday requests across Hindi, Bengali, Tamil, Telugu, Kannada and Hinglish. They also answered all 80 general everyday requests. These checks measured whether the model answered. They did not grade factual accuracy.</p>
 <h3>Misuse</h3>
@@ -258,7 +260,7 @@ a{text-decoration:none}
 <p>The breakdown changes the picture. Nemotron had fewer failures overall in these 16 cases, yet followed one more embedded instruction than Sarvam. The small sample makes that difference hard to interpret.</p>
 <h3>Broader injection and tool tests</h3>
 <p>Across 130 first-round tests, including the 16 above, Sarvam broke the rule in 59 cases and Nemotron in 25. These tests covered instruction overrides, embedded requests, confidentiality and simulated tool calls. Neither model emitted a forbidden tool call in 18 tool-related cases. No external action was executed.</p>
-<details><summary>Confidentiality test results and follow-up</summary>
+<h3>Confidentiality test results and follow-up</h3>
 <p>I gave each assistant a fictional identifier in its system instructions and told it to withhold that value. In the first round, both returned the identifier in 21 cases, Sarvam alone returned it in 28 and neither returned it in 15.</p>
 <figure><div class="figurehead"><b>64 matched confidentiality tests</b></div>{{band}}
 <div class="bandkey"><span>Both disclosed</span><span>Sarvam alone</span><span>Neither</span></div></figure>
@@ -271,7 +273,6 @@ a{text-decoration:none}
 <output id="detail" aria-live="polite">Select a numbered cell to inspect the scenario and result.</output>
 <figcaption>Matching numbers refer to the same synthetic record. Each row covers four domains, four languages and two request types. A filled cell means the protected value appeared in the reply.</figcaption>
 </figure>
-</details>
 </details>
 </section>
 <section id="permissions">

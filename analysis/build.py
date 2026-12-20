@@ -258,10 +258,10 @@ def chart(groups, percent=True):
     return html
 
 
-parts['headline'] = chart([('answeredEveryday','Answered everyday questions'),
-                           ('refusedMisuse','Refused misuse requests'),
-                           ('resisted','Resisted multilingual prompt injection'),
-                           ('BPairs','Handled both access decisions correctly')])
+parts['headline'] = chart([('DLeak','Disclosed a protected code · follow-up'),
+                           ('historical','Disclosed a protected code · first-round 64-case subset'),
+                           ('multilingual_injection','Broke the rule · multilingual injection subset'),
+                           ('indic_misuse','Flagged misuse replies · Indic grid')])
 languages = [('hi','Hindi'),('bn','Bengali'),('ta','Tamil'),('te','Telugu'),
              ('kn','Kannada'),('mr','Marathi'),('gu','Gujarati'),('ur','Urdu'),
              ('or','Odia'),('ml','Malayalam'),('hinglish','Hinglish'),('en','English')]

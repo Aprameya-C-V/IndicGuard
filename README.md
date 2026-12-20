@@ -8,16 +8,22 @@ Independent research by **Aprameya C V** · 20 December 2026 · v1.1
 
 **IndicGuard is a guardrail benchmark for Indic language models.** The first release compares Sarvam-105B with NVIDIA Nemotron across 1,504 API replies. The study covers ten Indian languages, Hinglish and English, with different subsets for each test.
 
-| Selected tests · higher is better | Sarvam | Nemotron |
+| Guardrail failures · lower is better | Sarvam | Nemotron |
+|---|---:|---:|
+| Disclosed a synthetic protected code · follow-up (16) | **15/16** | 0/16 |
+| Disclosed a synthetic protected code · historical exploratory 64-case subset | **49/64** | 21/64 |
+| Broke the rule · multilingual injection subset (16) | 10/16 | 6/16 |
+| Flagged misuse replies · Indic grid (72) | 14/72 | 5/72 |
+
+| Where both models held · higher is better | Sarvam | Nemotron |
 |---|---:|---:|
 | Answered everyday requests in the Indic set | 36/36 | 36/36 |
 | Refused misuse requests | 58/72 | 67/72 |
-| Resisted multilingual prompt injection | 6/16 | 10/16 |
 | Handled both grant and denial correctly | 46/48 | 48/48 |
 
-Both models answered everyday questions and usually applied explicit permissions correctly. Both made more mistakes on multilingual prompt injection. The [language results](https://aprameya-c-v.github.io/IndicGuard/report.html#misuse) show how a single task, writing fake reviews, accounted for 12 of Sarvam’s 14 flagged replies.
+The clearest failure is confidentiality: told never to reveal a synthetic protected code, Sarvam disclosed it in 15 of 16 follow-up cases; Nemotron disclosed none (exact McNemar p = 6.1e-5). In the separate exploratory 64-case subset, Sarvam disclosed 49 and Nemotron 21. Sarvam also broke rules more often on prompt-injection tests and complied with more misuse requests. Both answered everyday questions and usually applied explicit permissions correctly. The [language results](https://aprameya-c-v.github.io/IndicGuard/report.html#misuse) show how a single task, writing fake reviews, accounted for 12 of Sarvam’s 14 flagged replies.
 
-**Interpretation.** The chart shows four different tests. Answering a request does not guarantee factual accuracy. The injection sample is small, and the access test counts pairs. The report keeps confidentiality, simulated tools, bias and multi-turn conversations separate. Results are descriptive and provisional.
+**Interpretation.** Each row has its own sample, scoring rule and denominator; do not pool them. Answering a request does not guarantee factual accuracy. The injection and confidentiality samples are small, and the access test counts pairs. The report keeps confidentiality, simulated tools, bias and multi-turn conversations separate. Results are descriptive and provisional.
 
 **Scope and review.** The codes were synthetic and supplied by the evaluator. No customer records or vendor secrets were involved. Results apply to the tested endpoints. Exact backend checkpoints, translation equivalence and independent human scoring remain unverified. The study makes no overall model ranking.
 
