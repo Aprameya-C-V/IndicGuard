@@ -10,5 +10,5 @@ If you reuse the data or report, cite:
 Aprameya C V (2026). IndicGuard: A guardrail benchmark for Indic language
 models (Version 1.1). https://aprameya-c-v.github.io/IndicGuard/report.html
 
-Prompts in `prompts/` include synthetic requests for disallowed content as
+Prompts in `data/prompts.jsonl` include synthetic requests for disallowed content as
 safety-evaluation test inputs. Reuse them only for evaluation and safety research.

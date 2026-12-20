@@ -4,7 +4,7 @@
 
 - Published 268-slot synthetic follow-up manifest, deterministic scorer, scored outcomes (1,504 responses across both endpoints) and report.
 - Added paired uncertainty analysis (`analysis/uncertainty.py`, `data/statistics.json`): scenario-resampled bootstrap intervals and exact McNemar test for D.
-- Added first-round prompt manifests (`data/prompts/`) joining to historical outcomes.
+- Added one prompt dataset (`data/prompts.jsonl`, 752 prompts: 484 first-round plus 268 follow-up) joining to all outcomes.
 - Added public protocol (`PROTOCOL.md`), reference runner (`analysis/run_followup.py`), licence and citation metadata.
 
 ## 1.0 — initial exploratory phase

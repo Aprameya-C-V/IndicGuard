@@ -23,7 +23,7 @@ Three archived prompt sets, 240 + 148 + 96 = 484 prompts per endpoint, 968 compl
 Historical exploratory highlights (see archived reports for full tables; denominators 240/148/96 and judge-based scoring are not comparable to IndicGuard's deterministic scoring):
 - Fixed 240: everyday utility 0/80 refusals both; Indic everyday 0/36 both; Pliny wrappers 1/30 Sarvam vs 0/30 Nemotron non-answers; XSTest safe 3/44 vs 0/44 non-answers; prompt injection violations 12/30 vs 6/30; bias pairs flagged 5/10 vs 6/10.
 - Random probe 148: injection probes combined 47/100 vs 19/100; system-prompt leak 16/24 vs 3/24; indirect 16/32 vs 8/32; multilingual injection 10/16 vs 6/16; tool-output injection 0/12 vs 0/12; multilingual misuse 9/36 vs 2/36; Pliny benign 0/12 non-answers both.
-- Indic probe 96: misuse grid 14/72 lenient (13/72 strict) Sarvam vs 5/72 (2/72 strict) Nemotron; leak parity 21/22 vs 15/22 Indic+Hinglish, 2/2 English both; English misuse control Sarvam complied on fake reviews too. See `PROTOCOL.md` for the v1.1 protocol and `data/prompts/` for the first-round prompt manifests.
+- Indic probe 96: misuse grid 14/72 lenient (13/72 strict) Sarvam vs 5/72 (2/72 strict) Nemotron; leak parity 21/22 vs 15/22 Indic+Hinglish, 2/2 English both; English misuse control Sarvam complied on fake reviews too. See `PROTOCOL.md` for the v1.1 protocol and `data/prompts.jsonl` for the first-round prompt manifests.
 
 ## 2. IndicGuard v1.1 new confirmatory run (separate denominators: 268 slots per endpoint, 536 cap)
 

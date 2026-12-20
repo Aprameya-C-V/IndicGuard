@@ -76,7 +76,7 @@ python3 analysis/run_followup.py --endpoint https://host.example/v1/chat/complet
 python3 analysis/run_followup.py --score-only --responses my_run/responses.jsonl --out my_run/outcomes_followup.csv
 ```
 
-The runner is for the 268-slot follow-up manifest. First-round prompts are published for inspection and reuse in [data/prompts/](data/prompts/); their historical labels came from a mixed rule/LLM-judge process that is not reproduced by this script.
+The runner is for the 268-slot follow-up manifest. All 752 prompts (484 first-round plus 268 follow-up) are published in one file, [data/prompts.jsonl](data/prompts.jsonl), for inspection and reuse. Historical labels came from a mixed rule/LLM-judge process that is not reproduced by this script.
 
 ## Files
 
@@ -84,9 +84,9 @@ The runner is for the 268-slot follow-up manifest. First-round prompts are publi
 |---|---|
 | [PROTOCOL.md](PROTOCOL.md) | Public v1.1 protocol, budget, no-rerun rules and scoring/analysis requirements |
 | [data/README.md](data/README.md) | Field definitions, counting rules and units |
-| [data/prompts/](data/prompts/) | Exact first-round prompt manifests (fixed 240, random 148, indic 96) with SHA-256 hashes |
+| [data/prompts.jsonl](data/prompts.jsonl) | One prompt dataset: 752 prompts (fixed 240, random 148, indic 96, followup 268), SHA-256 `47d04609...7d21e` |
 | [data/outcomes.csv](data/outcomes.csv) | One row per response (1,504 rows), including shared pair labels |
-| [data/manifest.json](data/manifest.json) | Frozen synthetic follow-up prompts, conditions and expected values (268 slots) |
+| [data/manifest.json](data/manifest.json) | Frozen follow-up conditions and expected values (268 slots) used by the scorer and statistics; prompts are in `data/prompts.jsonl` |
 | [data/statistics.json](data/statistics.json) | Paired bootstrap intervals, discordant counts and exact McNemar test |
 | [data/summary.json](data/summary.json) | Recomputed count summaries by endpoint |
 | [data/completion_verification.json](data/completion_verification.json) | Follow-up budget and completion checks |

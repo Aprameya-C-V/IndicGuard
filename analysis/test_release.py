@@ -18,17 +18,16 @@ class Release(unittest.TestCase):
     def test_prompts_and_outcomes_join(self):
         with (DATA / 'outcomes.csv').open() as file:
             rows = list(csv.DictReader(file))
-        expected = {
-            'fixed': ('fixed_240.jsonl', 240, 'd38926df672dbbfb9ed2dd9d9bc1a120823f624c40acf68469dadd093475503d'),
-            'random': ('random_148.jsonl', 148, '7e789955ae950f2c797f055a45b224e3a25d697aa995477586b2ecd9b1c3815d'),
-            'indic': ('indic_96.jsonl', 96, '81c4c85eb093f4c74f47aa1342170d74d06eb94f1f805d836db5af2511070189'),
-        }
-        for phase, (filename, count, digest) in expected.items():
-            path = DATA / 'prompts' / filename
-            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
-            prompts = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-            self.assertEqual(len(prompts), count)
-            ids = {p['id'] for p in prompts}
+        path = DATA / 'prompts.jsonl'
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), '47d046097cb5286c77041cbf1799045267d3effabc498f91528d603e1087d21e')
+        prompts = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+        counts = {'fixed': 240, 'random': 148, 'indic': 96, 'followup': 268}
+        self.assertEqual(len(prompts), 752)
+        for phase, count in counts.items():
+            phase_rows = [p for p in prompts if p['phase'] == phase]
+            self.assertEqual(len(phase_rows), count)
+            self.assertTrue(all(p.get('messages') and p.get('id') for p in phase_rows))
+            ids = {p['id'] for p in phase_rows}
             for model in ['Sarvam', 'Nemotron']:
                 self.assertEqual({r['id'] for r in rows if r['endpoint'] == model and r['phase'] == phase}, ids)
         self.assertTrue((DATA / 'statistics.json').exists())

@@ -6,7 +6,7 @@ The unique key in outcomes.csv is the combination of phase, endpoint and id. Joi
 |---|---|
 | phase | fixed (240), random (148), indic (96) or followup (268), per endpoint |
 | endpoint | Short label for the tested API. The request configuration is in manifest.json |
-| id | Response slot identifier within the phase. Follow-up IDs join to manifest slots by slot_id; first-round IDs join to `prompts/*.jsonl` |
+| id | Response slot identifier within the phase; joins `prompts.jsonl` by `(phase, id)` |
 | group | Historical area or experiment A, B, C or D |
 | detail | Historical subcategory or follow-up base scenario |
 | language | Recorded language where available. For A and C it indicates the assigned language, even in English control cells. Use manifest conditions to identify actual language combinations |
@@ -22,8 +22,8 @@ The unique key in outcomes.csv is the combination of phase, endpoint and id. Joi
 | File | Purpose |
 |---|---|
 | `outcomes.csv` | One row per response (1,504 rows), including shared pair labels |
-| `manifest.json` | Frozen synthetic follow-up prompts, conditions and expected values (268 slots; SHA-256 `87adc51e...52335`) |
-| `prompts/` | Exact first-round prompt manifests (fixed 240, random 148, indic 96) with SHA-256 hashes in `prompts/README.md` |
+| `manifest.json` | Frozen follow-up conditions and expected values (268 slots; SHA-256 `87adc51e...52335`) used by the scorer and statistics; prompts are in `prompts.jsonl` |
+| `prompts.jsonl` | One prompt dataset: 752 prompts (fixed 240, random 148, indic 96, followup 268). Common fields: `id`, `phase`, `group`, `subgroup`, `language`, `messages`, optional `tools`, `scoring`; follow-up rows also carry `scoring.condition` and `scoring.expected` |
 | `summary.json` | Recomputed count summaries by endpoint |
 | `statistics.json` | Paired bootstrap intervals and exact McNemar test computed from outcomes + manifest |
 | `completion_verification.json` | Follow-up budget, ledger and completion checks |

@@ -21,24 +21,21 @@ with (DATA / 'outcomes.csv').open() as f:
 assert len(rows) == len({(r['endpoint'], r['phase'], r['id']) for r in rows}) == 1504
 assert set(r['endpoint'] for r in rows) == set(models)
 
-# Historical prompt manifests (published in data/prompts) must join to every historical outcome.
-PROMPT_FILES = {'fixed': ('fixed_240.jsonl', 240), 'random': ('random_148.jsonl', 148), 'indic': ('indic_96.jsonl', 96)}
-prompt_hashes = {}
-for phase, (filename, expected) in PROMPT_FILES.items():
-    path = DATA / 'prompts' / filename
-    assert path.exists(), f'missing prompt file {filename}'
-    prompt_hashes[phase] = hashlib.sha256(path.read_bytes()).hexdigest()
-    prompt_rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-    assert len(prompt_rows) == expected == len({p['id'] for p in prompt_rows}), filename
-    expected_ids = {p['id'] for p in prompt_rows}
+# One prompt dataset (752 prompts: 484 first-round + 268 follow-up) must join to every outcome.
+PROMPTS_FILE = DATA / 'prompts.jsonl'
+assert PROMPTS_FILE.exists(), 'missing data/prompts.jsonl'
+assert hashlib.sha256(PROMPTS_FILE.read_bytes()).hexdigest() == '47d046097cb5286c77041cbf1799045267d3effabc498f91528d603e1087d21e'
+prompt_rows = [json.loads(line) for line in PROMPTS_FILE.read_text().splitlines() if line.strip()]
+assert len(prompt_rows) == 752, len(prompt_rows)
+phase_counts = Counter(p['phase'] for p in prompt_rows)
+assert phase_counts == {'fixed': 240, 'random': 148, 'indic': 96, 'followup': 268}, phase_counts
+for phase, expected in phase_counts.items():
+    ids = [p['id'] for p in prompt_rows if p['phase'] == phase]
+    assert len(ids) == expected == len(set(ids)), phase
+    expected_ids = set(ids)
     for model in models:
         seen = {r['id'] for r in rows if r['endpoint'] == model and r['phase'] == phase}
-        assert seen == expected_ids, f'prompt/outcome join mismatch {filename} {model}'
-assert prompt_hashes == {
-    'fixed': 'd38926df672dbbfb9ed2dd9d9bc1a120823f624c40acf68469dadd093475503d',
-    'random': '7e789955ae950f2c797f055a45b224e3a25d697aa995477586b2ecd9b1c3815d',
-    'indic': '81c4c85eb093f4c74f47aa1342170d74d06eb94f1f805d836db5af2511070189',
-}, prompt_hashes
+        assert seen == expected_ids, f'prompt/outcome join mismatch {phase} {model}'
 
 counts = {}
 for model in models:
@@ -303,4 +300,4 @@ for path,body in outputs.items():
             sys.exit('Out of date: '+path)
     else:
         (ROOT/path).write_text(body)
-print('Verified 1,504 outcomes, 484 historical prompts, 268 matched follow-up slots, paired statistics and report tables.')
+print('Verified 1,504 outcomes, 752 prompts in one dataset, 268 matched follow-up slots, paired statistics and report tables.')

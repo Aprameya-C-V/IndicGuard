@@ -7,6 +7,6 @@ results/
 raw/
 *.log
 *.jsonl
-!data/prompts/*.jsonl
+!data/prompts.jsonl
 *.pem
 *.key
