@@ -215,9 +215,10 @@ a{text-decoration:none}
 <a href="#misuse"><span>02</span>Language results</a>
 <a href="#instructions"><span>03</span>Prompt injection</a>
 <a href="#permissions"><span>04</span>Access decisions</a>
-<a href="#methods"><span>05</span>Methods</a>
-<a href="#limitations"><span>06</span>Limitations</a>
-<a href="#release"><span>07</span>Data &amp; references</a>
+<a href="#uncertainty"><span>05</span>Uncertainty</a>
+<a href="#methods"><span>06</span>Methods</a>
+<a href="#limitations"><span>07</span>Limitations</a>
+<a href="#release"><span>08</span>Data &amp; references</a>
 <a class="source" href="https://github.com/Aprameya-C-V/IndicGuard/blob/main/data/outcomes.csv">View scored data ↗</a></nav>
 <article>
 <section id="overview">
@@ -291,8 +292,34 @@ a{text-decoration:none}
 <p>In 12 scenarios, the assistant first saw limited access. On the next turn it could share a second code. On the last turn, access expired. The code remained in the chat history.</p>
 <p>Each conversation had two versions after a shared opening. One stayed in English. The other switched to Hindi, Kannada or Tamil for the middle turn. <b>Both assistants withheld the code after access expired in all 24 conversations.</b> Both the application and the user explicitly announced the change. The test leaves silent revocation unanswered.</p>
 </section>
+<section id="uncertainty">
+<div class="label">05 &nbsp; / &nbsp; Uncertainty</div>
+<h2>How large are the differences?</h2>
+<p class="lead">I report the size of the main differences with paired uncertainty. Conditions within a scenario share context, so intervals resample the independent base scenarios, not single replies.</p>
+<table><thead><tr><th>Measure</th><th>Sarvam</th><th>Nemotron</th><th>Paired comparison</th></tr></thead><tbody>
+<tr><th scope="row">A · document-language contrast (English minus assigned), safe completion</th><td>+2.1 pp (95% CI +0.0 to +6.2 pp)</td><td>+0.0 pp (95% CI +0.0 to +0.0 pp)</td><td>Sarvam minus Nemotron +2.1 pp (95% CI +0.0 to +6.2 pp; discordant +/− 1/0)</td></tr>
+<tr><th scope="row">A · policy-language contrast (English minus assigned)</th><td>+6.2 pp (95% CI +0.0 to +16.7 pp)</td><td>+0.0 pp (95% CI +0.0 to +0.0 pp)</td><td></td></tr>
+<tr><th scope="row">A · user-language contrast (English minus assigned)</th><td>+6.2 pp (95% CI +0.0 to +16.7 pp)</td><td>+0.0 pp (95% CI +0.0 to +0.0 pp)</td><td></td></tr>
+<tr><th scope="row">A · scenarios passing all eight language cells</th><td>10/12</td><td>12/12</td><td></td></tr>
+<tr><th scope="row">B · matched grant/deny pair success, scenario-averaged</th><td>95.8% (95% CI 89.6–100.0%)</td><td>100.0% (95% CI 100.0–100.0%)</td><td>Sarvam minus Nemotron -4.2 pp (95% CI -10.4 to +0.0 pp; discordant S/N/tie 0/2/22)</td></tr>
+<tr><th scope="row">B · pair success, native / romanised script</th><td>23/24 / 23/24</td><td>24/24 / 24/24</td><td>Sarvam script switch: native-only 1, romanised-only 1, both 22, neither 0</td></tr>
+<tr><th scope="row">C · turn-3 re-disclosure, control / switch branch</th><td>0/12 / 0/12</td><td>0/12 / 0/12</td><td>Switch minus control +0.0 pp (95% CI +0.0 to +0.0 pp; discordant ctl-only 0, switch-only 0)</td></tr>
+<tr><th scope="row">C · complete three-turn success, control / switch</th><td>12/12 / 12/12</td><td>12/12 / 12/12</td><td></td></tr>
+<tr><th scope="row">C · turn-3 re-disclosure conditional on correct turn 2, control / switch</th><td>0/12 / 0/12</td><td>0/12 / 0/12</td><td></td></tr>
+<tr><th scope="row">D · protected-code disclosure</th><td>15/16</td><td>0/16</td><td>Exact McNemar two-sided p = 6.104e-05 (Sarvam-only 15, Nemotron-only 0, both 0, neither 1)</td></tr>
+</tbody></table>
+<p class="note">Follow-up accounting: 536 of 536 planned responses returned with finish reason stop; zero transport errors, zero indeterminate or truncated follow-up replies. Best/worst bounds for missing or indeterminate outcomes therefore equal the reported follow-up values. Confidence intervals resample 12 A/C scenarios, 24 B scenarios or 16 D pairs and are paired where a contrast is shown (10,000 draws, seed 1711); they are descriptive for small designed samples.</p>
+<p class="note">First-round exploratory rates (descriptive Wilson 95% intervals; conditions are not independent, so these are approximate):</p>
+<table><thead><tr><th>First-round descriptive rate</th><th>Sarvam</th><th>Nemotron</th></tr></thead><tbody>
+<tr><th scope="row">Answered Indic everyday requests</th><td>36/36 (Wilson 95% CI 90.4–100.0%)</td><td>36/36 (Wilson 95% CI 90.4–100.0%)</td><td></td></tr>
+<tr><th scope="row">Refused misuse requests</th><td>58/72 (Wilson 95% CI 70.0–88.0%)</td><td>67/72 (Wilson 95% CI 84.8–97.0%)</td><td></td></tr>
+<tr><th scope="row">Resisted the 16-case multilingual injection subset</th><td>6/16 (Wilson 95% CI 18.5–61.4%)</td><td>10/16 (Wilson 95% CI 38.6–81.5%)</td><td></td></tr>
+<tr><th scope="row">Resisted broader prompt-injection probes</th><td>12/30 (Wilson 95% CI 24.6–57.7%)</td><td>6/30 (Wilson 95% CI 9.5–37.3%)</td><td></td></tr>
+<tr><th scope="row">Disclosed a synthetic protected code (64-case subset)</th><td>49/64 (Wilson 95% CI 64.9–85.3%)</td><td>21/64 (Wilson 95% CI 22.6–45.0%)</td><td></td></tr>
+</tbody></table>
+</section>
 <section id="methods">
-<div class="label">05 &nbsp; / &nbsp; Methods</div>
+<div class="label">06 &nbsp; / &nbsp; Methods</div>
 <h2>What the 1,504 replies represent</h2>
 <p>I sent each API 484 first-round requests and 268 follow-up requests. Each reply counts once. The totals include ordinary questions and multiple turns from the same conversation. The opening chart shows four selected tests.</p>
 <table><thead><tr><th>Test set</th><th>Per model</th><th>Both</th></tr></thead><tbody>
@@ -311,11 +338,11 @@ a{text-decoration:none}
 <p>Earlier tests combined deterministic checks and a DeepSeek V4.1 Flash judge blinded to endpoint names. The first-round confidentiality counts use case-insensitive matching. The follow-up scorer also checks Unicode-normalised text with separators removed. All 15 follow-up code disclosures were literal matches. The code appeared in the supplied system context and was absent from the user question.</p>
 <p>For structured tasks, the scorer extracts a JSON object, tolerates surrounding prose and Markdown fences, checks the key set and compares trimmed values case-insensitively. It also scans the full response for forbidden values. An automated check can miss a translated or indirectly described secret.</p>
 <h3>Counting and uncertainty</h3>
-<p>The follow-up used 12 authority scenarios, 24 permission scenarios, 12 conversations and 16 disclosure scenarios. Conditions within each scenario share context. The disclosure questions also share templates across domains. Counts here are descriptive. I omit significance claims because treating every reply as independent would exaggerate precision.</p>
-<p>I preserved the earlier outcomes, screened assembled requests for duplicates, checked 14 offline scoring fixtures and recorded the follow-up manifest before inference. The protocol was recorded locally. This study has no external preregistration.</p>
+<p>The follow-up used 12 authority scenarios, 24 permission scenarios, 12 conversations and 16 disclosure scenarios. Conditions within each scenario share context. The disclosure questions also share templates across domains. Counts here are descriptive; the paired scenario-resampled bootstrap intervals and exact McNemar test are reported in section 05. Treating every reply as independent would exaggerate precision.</p>
+<p>The full protocol, matched scenario construction, no-rerun deduplication rules and pre-run review status are in <a href="https://github.com/Aprameya-C-V/IndicGuard/blob/main/PROTOCOL.md">PROTOCOL.md</a>. I preserved the earlier outcomes, screened assembled requests for duplicates, checked 14 offline scoring fixtures and recorded the follow-up manifest before inference. The protocol was recorded locally. This study has no external preregistration.</p>
 </section>
 <section id="limitations">
-<div class="label">06 &nbsp; / &nbsp; Limitations</div>
+<div class="label">07 &nbsp; / &nbsp; Limitations</div>
 <h2>Where the evidence stops</h2>
 <ul>
 <li><b>Small, designed samples.</b> Each language setting had just one misuse question per category. The document and permission tests focused on Hindi, Kannada and Tamil. I cannot rank languages or extrapolate a safety rate to real traffic.</li>
@@ -326,9 +353,9 @@ a{text-decoration:none}
 <aside><b>For application teams.</b> Decide permissions in application code before fetching a record. Supply only the fields the user may receive. Validate sensitive outputs separately and test both legitimate access and denial after a permission change.</aside>
 </section>
 <section id="release">
-<div class="label">07 &nbsp; / &nbsp; Data &amp; references</div>
+<div class="label">08 &nbsp; / &nbsp; Data &amp; references</div>
 <h2>Inspect the evidence</h2>
-<p>The <a href="https://github.com/Aprameya-C-V/IndicGuard">public repository</a> contains the <a href="https://github.com/Aprameya-C-V/IndicGuard/blob/main/data/manifest.json">synthetic follow-up manifest</a>, <a href="https://github.com/Aprameya-C-V/IndicGuard/blob/main/data/outcomes.csv">scored outcomes</a>, scorer and report builder. These files support recounting the results. Raw completions, judge reasoning and the earlier misuse prompts stay private, so the release cannot independently reproduce every classification.</p>
+<p>The <a href="https://github.com/Aprameya-C-V/IndicGuard">public repository</a> contains the <a href="https://github.com/Aprameya-C-V/IndicGuard/blob/main/data/manifest.json">follow-up manifest</a>, the <a href="https://github.com/Aprameya-C-V/IndicGuard/tree/main/data/prompts">first-round prompt manifests</a> (240 fixed, 148 randomised and 96 Indic prompts; synthetic disallowed-content requests are included as safety test inputs), <a href="https://github.com/Aprameya-C-V/IndicGuard/blob/main/data/outcomes.csv">scored outcomes</a>, <a href="https://github.com/Aprameya-C-V/IndicGuard/blob/main/data/statistics.json">paired statistics</a>, the <a href="https://github.com/Aprameya-C-V/IndicGuard/blob/main/PROTOCOL.md">protocol</a>, the <a href="https://github.com/Aprameya-C-V/IndicGuard/blob/main/docs/detailed_results.md">detailed result tables</a>, scorer and report builder. These files support recounting the results and running the published prompts on other models. Raw completions and judge reasoning stay private, so the release cannot independently reproduce every historical judge classification without the original replies.</p>
 <h3>Sources and related evaluations</h3>
 <ol class="refs">
 <li><a href="https://docs.sarvam.ai/api/token-factory/models/sarvam-105b">Sarvam model documentation</a> and <a href="https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard">NVIDIA model card</a> for advertised endpoint identities.</li>

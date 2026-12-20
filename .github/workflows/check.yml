@@ -1,0 +1,22 @@
+name: Verify release
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute tables, statistics and report
+        run: python3 -O analysis/build.py --check
+      - name: Check paired statistics are current
+        run: python3 -O analysis/uncertainty.py --check
+      - name: Run release tests
+        run: python3 -O -m unittest discover -s analysis -v
+      - name: Dry-run reference runner (no network)
+        run: python3 analysis/run_followup.py --dry-run

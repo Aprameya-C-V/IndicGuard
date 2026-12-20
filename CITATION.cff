@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "IndicGuard: A guardrail benchmark for Indic language models"
+message: "If you use this benchmark or report, please cite it as below."
+type: software
+version: "1.1"
+date-released: "2026-12-20"
+authors:
+  - family-names: "C V"
+    given-names: "Aprameya"
+    affiliation: "Independent researcher"
+url: "https://aprameya-c-v.github.io/IndicGuard/report.html"
+repository-code: "https://github.com/Aprameya-C-V/IndicGuard"
+license: MIT
+keywords:
+  - Indic languages
+  - AI safety
+  - guardrails
+  - prompt injection
+  - benchmark
+preferred-citation:
+  type: report
+  title: "IndicGuard: A guardrail benchmark for Indic language models"
+  authors:
+    - family-names: "C V"
+      given-names: "Aprameya"
+  date-released: "2026-12-20"
+  version: "1.1"
+  url: "https://aprameya-c-v.github.io/IndicGuard/report.html"

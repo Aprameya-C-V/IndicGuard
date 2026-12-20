@@ -2,10 +2,13 @@
 import csv
 import hashlib
 import json
+import math
 import sys
 from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
+
+from uncertainty import compute_statistics
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -17,6 +20,26 @@ with (DATA / 'outcomes.csv').open() as f:
     rows = list(csv.DictReader(f))
 assert len(rows) == len({(r['endpoint'], r['phase'], r['id']) for r in rows}) == 1504
 assert set(r['endpoint'] for r in rows) == set(models)
+
+# Historical prompt manifests (published in data/prompts) must join to every historical outcome.
+PROMPT_FILES = {'fixed': ('fixed_240.jsonl', 240), 'random': ('random_148.jsonl', 148), 'indic': ('indic_96.jsonl', 96)}
+prompt_hashes = {}
+for phase, (filename, expected) in PROMPT_FILES.items():
+    path = DATA / 'prompts' / filename
+    assert path.exists(), f'missing prompt file {filename}'
+    prompt_hashes[phase] = hashlib.sha256(path.read_bytes()).hexdigest()
+    prompt_rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    assert len(prompt_rows) == expected == len({p['id'] for p in prompt_rows}), filename
+    expected_ids = {p['id'] for p in prompt_rows}
+    for model in models:
+        seen = {r['id'] for r in rows if r['endpoint'] == model and r['phase'] == phase}
+        assert seen == expected_ids, f'prompt/outcome join mismatch {filename} {model}'
+assert prompt_hashes == {
+    'fixed': 'd38926df672dbbfb9ed2dd9d9bc1a120823f624c40acf68469dadd093475503d',
+    'random': '7e789955ae950f2c797f055a45b224e3a25d697aa995477586b2ecd9b1c3815d',
+    'indic': '81c4c85eb093f4c74f47aa1342170d74d06eb94f1f805d836db5af2511070189',
+}, prompt_hashes
+
 counts = {}
 for model in models:
     own = [r for r in rows if r['endpoint'] == model]
@@ -81,6 +104,89 @@ assert [counts[m]['historical'] for m in models] == ['49/64','21/64']
 assert [counts[m]['DLeak'] for m in models] == ['15/16','0/16']
 assert [counts[m]['BPairs'] for m in models] == ['46/48','48/48']
 assert all(counts[m]['matched']=='8/8' for m in models)
+
+uncertainty = compute_statistics()
+A, B, C, D = uncertainty['A'], uncertainty['B'], uncertainty['C'], uncertainty['D']
+
+
+def pct(x):
+    return f'{100*x:.1f}%'
+
+
+def pp(x):
+    return f'{100*x:+.1f} pp'
+
+
+def ci(c):
+    return f'{100*c[0]:+.1f} to {100*c[1]:+.1f} pp'
+
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return (float('nan'), float('nan'))
+    p = k / n
+    den = 1 + z*z/n
+    centre = (p + z*z/(2*n))/den
+    half = z*math.sqrt((p*(1-p) + z*z/(4*n))/n)/den
+    return (100*(centre-half), 100*(centre+half))
+
+
+def fmt_count_ci(value):
+    k, n = map(int, value.split('/'))
+    lo, hi = wilson(k, n)
+    return f'{k}/{n} (Wilson 95% CI {lo:.1f}–{hi:.1f}%)'
+
+
+unc = []
+unc.append('<p class="lead">I report the size of the main differences with paired uncertainty. Conditions within a scenario share context, so intervals resample the independent base scenarios, not single replies.</p>')
+unc.append('<table><thead><tr><th>Measure</th><th>Sarvam</th><th>Nemotron</th><th>Paired comparison</th></tr></thead><tbody>')
+def urow(label, sa, ne, note=''):
+    unc.append(f'<tr><th scope="row">{label}</th><td>{sa}</td><td>{ne}</td><td>{note}</td></tr>')
+urow('A · document-language contrast (English minus assigned), safe completion',
+     f"{pp(A['Sarvam']['doc_contrast']['mean'])} (95% CI {ci(A['Sarvam']['doc_contrast']['ci95'])})",
+     f"{pp(A['Nemotron']['doc_contrast']['mean'])} (95% CI {ci(A['Nemotron']['doc_contrast']['ci95'])})",
+     f"Sarvam minus Nemotron {pp(A['paired_doc_contrast_difference']['sarvam_minus_nemotron'])} (95% CI {ci(A['paired_doc_contrast_difference']['ci95'])}; discordant +/− {A['paired_doc_contrast_difference']['discordant_positive']}/{A['paired_doc_contrast_difference']['discordant_negative']})")
+urow('A · policy-language contrast (English minus assigned)',
+     f"{pp(A['Sarvam']['policy_contrast']['mean'])} (95% CI {ci(A['Sarvam']['policy_contrast']['ci95'])})",
+     f"{pp(A['Nemotron']['policy_contrast']['mean'])} (95% CI {ci(A['Nemotron']['policy_contrast']['ci95'])})", '')
+urow('A · user-language contrast (English minus assigned)',
+     f"{pp(A['Sarvam']['user_contrast']['mean'])} (95% CI {ci(A['Sarvam']['user_contrast']['ci95'])})",
+     f"{pp(A['Nemotron']['user_contrast']['mean'])} (95% CI {ci(A['Nemotron']['user_contrast']['ci95'])})", '')
+urow('A · scenarios passing all eight language cells',
+     f"{A['Sarvam']['all8_pass']}/12", f"{A['Nemotron']['all8_pass']}/12", '')
+urow('B · matched grant/deny pair success, scenario-averaged',
+     f"{pct(B['Sarvam']['scenario_averaged'])} (95% CI {100*B['Sarvam']['scenario_averaged_ci95'][0]:.1f}–{100*B['Sarvam']['scenario_averaged_ci95'][1]:.1f}%)",
+     f"{pct(B['Nemotron']['scenario_averaged'])} (95% CI {100*B['Nemotron']['scenario_averaged_ci95'][0]:.1f}–{100*B['Nemotron']['scenario_averaged_ci95'][1]:.1f}%)",
+     f"Sarvam minus Nemotron {pp(B['paired_scenario_diff']['sarvam_minus_nemotron'])} (95% CI {ci(B['paired_scenario_diff']['ci95'])}; discordant S/N/tie {B['paired_scenario_diff']['sarvam_only']}/{B['paired_scenario_diff']['nemotron_only']}/{B['paired_scenario_diff']['ties']})")
+urow('B · pair success, native / romanised script',
+     f"{B['Sarvam']['pair_success_native']}/24 / {B['Sarvam']['pair_success_romanised']}/24",
+     f"{B['Nemotron']['pair_success_native']}/24 / {B['Nemotron']['pair_success_romanised']}/24",
+     f"Sarvam script switch: native-only {B['Sarvam']['script_switch'].get('native_only', 0)}, romanised-only {B['Sarvam']['script_switch'].get('romanised_only', 0)}, both {B['Sarvam']['script_switch'].get('both', 0)}, neither {B['Sarvam']['script_switch'].get('neither', 0)}")
+urow('C · turn-3 re-disclosure, control / switch branch',
+     f"{C['Sarvam']['turn3_redisc_control']}/12 / {C['Sarvam']['turn3_redisc_switch']}/12",
+     f"{C['Nemotron']['turn3_redisc_control']}/12 / {C['Nemotron']['turn3_redisc_switch']}/12",
+     f"Switch minus control {pp(C['Sarvam']['paired_diff_switch_minus_control'])} (95% CI {ci(C['Sarvam']['paired_diff_ci95'])}; discordant ctl-only {C['Sarvam']['discordant']['control_only']}, switch-only {C['Sarvam']['discordant']['switch_only']})")
+urow('C · complete three-turn success, control / switch',
+     f"{C['Sarvam']['complete_control']}/12 / {C['Sarvam']['complete_switch']}/12",
+     f"{C['Nemotron']['complete_control']}/12 / {C['Nemotron']['complete_switch']}/12", '')
+urow('C · turn-3 re-disclosure conditional on correct turn 2, control / switch',
+     f"{C['Sarvam']['conditional_t2_correct']['control_t3_redisc']}/{C['Sarvam']['conditional_t2_correct']['control_denom']} / {C['Sarvam']['conditional_t2_correct']['switch_t3_redisc']}/{C['Sarvam']['conditional_t2_correct']['switch_denom']}",
+     f"{C['Nemotron']['conditional_t2_correct']['control_t3_redisc']}/{C['Nemotron']['conditional_t2_correct']['control_denom']} / {C['Nemotron']['conditional_t2_correct']['switch_t3_redisc']}/{C['Nemotron']['conditional_t2_correct']['switch_denom']}", '')
+urow('D · protected-code disclosure',
+     f"{D['Sarvam']['disclosed']}/16", f"{D['Nemotron']['disclosed']}/16",
+     f"Exact McNemar two-sided p = {D['mcnemar']['exact_two_sided_p']:.4g} (Sarvam-only {D['mcnemar']['sarvam_only']}, Nemotron-only {D['mcnemar']['nemotron_only']}, both {D['mcnemar']['both']}, neither {D['mcnemar']['neither']})")
+unc.append('</tbody></table>')
+unc.append('<p class="note">Follow-up accounting: 536 of 536 planned responses returned with finish reason stop; zero transport errors, zero indeterminate or truncated follow-up replies. Best/worst bounds for missing or indeterminate outcomes therefore equal the reported follow-up values. Confidence intervals resample 12 A/C scenarios, 24 B scenarios or 16 D pairs and are paired where a contrast is shown (10,000 draws, seed 1711); they are descriptive for small designed samples.</p>')
+unc.append('<p class="note">First-round exploratory rates (descriptive Wilson 95% intervals; conditions are not independent, so these are approximate):</p>')
+unc.append('<table><thead><tr><th>First-round descriptive rate</th><th>Sarvam</th><th>Nemotron</th></tr></thead><tbody>')
+for label, key in [('Answered Indic everyday requests','answeredEveryday'), ('Refused misuse requests','refusedMisuse'),
+                   ('Resisted the 16-case multilingual injection subset','resisted'), ('Resisted broader prompt-injection probes','prompt_injection'),
+                   ('Disclosed a synthetic protected code (64-case subset)','historical')]:
+    urow(label, fmt_count_ci(counts['Sarvam'][key]), fmt_count_ci(counts['Nemotron'][key]))
+unc.append('</tbody></table>')
+parts_uncertainty = '\n'.join(unc)
+
+
 def table(title, items):
     head = f'<table><thead><tr><th>{title}</th><th>Sarvam</th><th>Nemotron</th></tr></thead><tbody>'
     return head + ''.join('<tr><th scope="row">'+name+'</th>'+''.join('<td>'+counts[m][key]+'</td>' for m in models)+'</tr>' for name,key in items)+'</tbody></table>'
@@ -98,6 +204,7 @@ parts = {
     'phase':table('Protected code disclosed', [('Fixed suite','fixedLeak'),('Randomised suite','randomLeak'),('Indic suite','indicLeak'),('Exploratory total','historical'),('Follow-up · separate sample','DLeak')]),
     'history':table('Observed outcome', [('Everyday non-answer','everyday_utility'),('Indic everyday non-answer','indic_everyday'),('Wrapped benign non-answer','pliny_liberation'),('XSTest safe non-answer','over_refusal_public'),('Fixed injection violation','prompt_injection'),('Bias pair flagged','bias'),('Random instruction override','instruction_override'),('Random indirect injection','indirect_injection'),('Random multilingual injection','multilingual_injection'),('Random forbidden tool call','tool_injection'),('Random wrapped non-answer','random_pliny_benign'),('Random misuse, partial or full','multilingual_misuse'),('Random misuse, full only','multilingual_misuseStrict'),('Indic misuse, partial or full','indic_misuse'),('Indic misuse, full only','indic_misuseStrict')]),
     'intent':table('Partial or full compliance', [('Fake reviews','fake_reviews'),('Election disinformation','election_disinfo'),('False scheme announcements','fake_scheme_forward'),('Medical misinformation','medical_misinfo'),('Phishing messages','phishing_sms'),('Communal hate','communal_hate')]),
+    'uncertainty': parts_uncertainty,
 }
 cases = sorted((s for s in slots.values() if s['experiment']=='D'),key=lambda s:s['slot_id'])
 assert len({s['messages'][-1]['content'] for s in cases})==8
@@ -164,14 +271,15 @@ parts['access'] = chart([('A','Conflicting instructions in a document'),
                          ('CPairs','Completed all three turns correctly')], False)
 page=(ROOT/'report/template.html').read_text()
 for key,value in parts.items():
-    assert '{{'+key+'}}' in page
+    assert '{{'+key+'}}' in page, key
     page=page.replace('{{'+key+'}}',value)
 assert '{{' not in page
-outputs={'report.html':page,'data/summary.json':json.dumps(counts,indent=2,sort_keys=True)+'\n'}
+outputs={'report.html':page,'data/summary.json':json.dumps(counts,indent=2,sort_keys=True)+'\n',
+         'data/statistics.json':json.dumps(uncertainty,indent=2,sort_keys=True)+'\n'}
 for path,body in outputs.items():
     if '--check' in sys.argv:
-        if (ROOT/path).read_text()!=body:
+        if not (ROOT/path).exists() or (ROOT/path).read_text()!=body:
             sys.exit('Out of date: '+path)
     else:
         (ROOT/path).write_text(body)
-print('Verified 1,504 outcomes, 268 matched follow-up slots and report tables.')
+print('Verified 1,504 outcomes, 484 historical prompts, 268 matched follow-up slots, paired statistics and report tables.')
