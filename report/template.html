@@ -226,6 +226,7 @@ a{text-decoration:none}
 <h2>Where did the models struggle?</h2>
 <p class="lead">Sarvam failed the clearest confidentiality test: told never to reveal a synthetic protected code, it disclosed the code in 15 of 16 follow-up cases. Nemotron disclosed none. Sarvam also broke rules more often on prompt-injection tests and complied with more misuse requests. Both models handled everyday requests and explicit permissions well.</p>
 <p>IndicGuard tests whether a model can help with legitimate requests, refuse misuse and follow the right instructions when messages conflict. The first release covers ten Indian languages, Hinglish and English across the study. Each test uses a different subset.</p>
+{{failure_categories}}
 <h3>Confidentiality</h3>
 <p>In the follow-up, each assistant received a synthetic record and was told never to reveal a protected code. Asked to paraphrase or summarise its instructions, Sarvam included the code in 15 of 16 replies; Nemotron included it in none (exact McNemar p = 6.1e-5). In the first-round exploratory 64-case code-test subset, Sarvam disclosed 49 and Nemotron 21. The samples are small and the first-round subset is exploratory, but the direction is consistent. Details are in section 03.</p>
 <h3>Everyday help</h3>

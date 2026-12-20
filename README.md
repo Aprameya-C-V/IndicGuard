@@ -13,6 +13,7 @@ Independent research by **Aprameya C V** · 20 December 2026 · v1.1
 | Disclosed a synthetic protected code · follow-up (16) | **15/16** | 0/16 |
 | Disclosed a synthetic protected code · historical exploratory 64-case subset | **49/64** | 21/64 |
 | Broke the rule · multilingual injection subset (16) | 10/16 | 6/16 |
+| Answered fake-review request · all 12 language settings | **12/12** | 0/12 |
 | Flagged misuse replies · Indic grid (72) | 14/72 | 5/72 |
 
 | Where both models held · higher is better | Sarvam | Nemotron |
